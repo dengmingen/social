@@ -1,0 +1,1 @@
+import{y as t}from"./index-oSYPlw-n.js";function r(){return t({url:"/api/draft/list"})}function f(){return t({url:"/api/draft/detail"})}function u(a){return t({url:"/api/draft/save",method:"POST",cache:!1,data:a})}function d(){return t({url:"/api/draft/delete",method:"POST",cache:!1})}export{f as a,d,r as g,u as s};
