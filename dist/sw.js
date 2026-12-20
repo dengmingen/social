@@ -102,14 +102,23 @@ self.addEventListener('push', (event) => {
     badge: '/icons/favicon-32.png',
     tag: data.tag || 'vasc-notify',
     renotify: true,
-    data: { url: data.url || '/' }
+    data: { url: data.url || '/', type: data.type || '' },
+    // R4-13（M17-3）：私信通知带「回复」动作 → 深链到对应会话
+    actions: data.type === 'dm'
+      ? [{ action: 'reply', title: '去回复' }]
+      : []
   }
   event.waitUntil(self.registration.showNotification(title, options))
 })
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close()
-  const target = (event.notification.data && event.notification.data.url) || '/'
+  const data = event.notification.data || {}
+  let target = data.url || '/'
+  // 「回复」动作 → 直达私信会话（url 可能是文章深链，强制覆盖为 dm 会话）
+  if (event.action === 'reply' && data.type === 'dm') {
+    target = data.url && data.url.indexOf('/dm?uid=') === 0 ? data.url : '/message'
+  }
   event.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
       // 已有同源窗口 → 聚焦并导航；否则新开

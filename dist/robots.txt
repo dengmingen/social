@@ -4,15 +4,25 @@ Allow: /
 Disallow: /api/
 Disallow: /_img/
 Disallow: /_file/
+Disallow: /message/
+Disallow: /profile/
+Disallow: /admin/
+
+# AI 搜索/问答（GEO）：放行 —— 只做检索引用，不用于模型训练
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
 
 # AI 训练/抓取爬虫：禁止全站
 User-agent: GPTBot
-Disallow: /
-
-User-agent: OAI-SearchBot
-Disallow: /
-
-User-agent: ChatGPT-User
 Disallow: /
 
 User-agent: ClaudeBot
@@ -36,9 +46,6 @@ Disallow: /
 User-agent: Google-Extended
 Disallow: /
 
-User-agent: PerplexityBot
-Disallow: /
-
 User-agent: Applebot-Extended
 Disallow: /
 
@@ -47,6 +54,9 @@ Disallow: /
 
 # 站点地图（边缘函数动态生成，见 docs/SEO.md）
 Sitemap: https://www.vasc.beer/sitemap.xml
+
+# LLM 友好索引（站点定位 + 热门话题 + 精华帖 Markdown 目录）
+# llms-full.txt: https://www.vasc.beer/llms.txt
 
 # 百度快速收录：声明主域
 Host: www.vasc.beer
